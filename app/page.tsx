@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import GetNameColor from '@/scripts/generator';
 
 export default function Home() {
-  const [username, setUsername] = useState<string>('choopfr');
+  const [username, setUsername] = useState<string>('rohanperumalla');
   const [version, setVersion] = useState<number>(3);
   const [isPanelOpen, setIsPanelOpen] = useState<boolean>(false);
   const colorRef = useRef<HTMLDivElement>(null);
@@ -93,15 +93,7 @@ export default function Home() {
           </div>
         </div>
         <div className="mt-10 text-xs text-gray-400 opacity-70 select-none pointer-events-none watermark">
-          © 2025 choopfr. (
-          <a
-            href="https://www.tiktok.com/@vivescence"
-            target="_blank"
-            rel="noopener"
-          >
-            vivescence
-          </a>
-          )
+          © 2025 rohanperumalla
         </div>
       </div>
     </div>
