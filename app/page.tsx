@@ -7,14 +7,30 @@ export default function Home() {
   const [username, setUsername] = useState<string>('rohanperumalla');
   const [version, setVersion] = useState<number>(3);
   const [isPanelOpen, setIsPanelOpen] = useState<boolean>(false);
+  const [copied, setCopied] = useState<boolean>(false);
   const colorRef = useRef<HTMLDivElement>(null);
+  const seeded = useRef<boolean>(false);
 
   const getTextColorForBackground = (r: number, g: number, b: number) => {
     const brightness = 0.2126 * r + 0.7152 * g + 0.0722 * b;
     return brightness > 128 ? 'black' : 'white';
   };
 
+  const copyColor = async (text: string) => {
+    await navigator.clipboard.writeText(text);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1500);
+  };
+
   useEffect(() => {
+    if (!seeded.current) {
+      const fromUrl = new URLSearchParams(window.location.search).get('u');
+      if (fromUrl && fromUrl.trim().length >= 3 && fromUrl.trim().length <= 20) {
+        setUsername(fromUrl.trim());
+      }
+      seeded.current = true;
+    }
+
     if (username.trim().length < 3 || username.trim().length > 20) {
       colorRef.current!.style.backgroundColor = "rgb(0, 0, 0)";
       colorRef.current!.style.color = "white";
@@ -48,7 +64,11 @@ export default function Home() {
         </div>
         <div className="input-container">
           <input
-            onInput={(e) => setUsername((e.target as HTMLInputElement).value)}
+            onInput={(e) => {
+              const value = (e.target as HTMLInputElement).value;
+              setUsername(value);
+              window.history.replaceState(null, '', '?u=' + encodeURIComponent(value));
+            }}
             autoComplete="off"
             type="text"
             name="username"
@@ -78,11 +98,17 @@ export default function Home() {
             </button>
           </div>
         </div>
-        <div
-          ref={colorRef}
-          className="color-display mt-5 px-5 py-3 text-center rounded-lg transition duration-200"
-        >
-          .
+        <div className="color-row mt-5 px-5 py-3 text-center rounded-lg transition duration-200">
+          <div ref={colorRef} className="color-display">.</div>
+          {username.trim().length >= 3 && username.trim().length <= 20 && (
+            <button
+              onClick={() => copyColor(colorRef.current!.innerText)}
+              className="button copy-button"
+              disabled={copied}
+            >
+              {copied ? 'copied' : 'copy'}
+            </button>
+          )}
         </div>
         <div className="panel-container mt-5">
           <div onClick={togglePanel} className="panel-header">

@@ -6,7 +6,7 @@ const inter = Inter({ subsets: ['latin'] })
 
 export const metadata: Metadata = {
   title: 'Roblox Name Color',
-  description: 'Get a Roblox player\'s chat color',
+  description: "Find a Roblox username's chat color - rgb value for v1, v2 and v3 chat",
 }
 
 export default function RootLayout({
