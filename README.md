@@ -1,36 +1,27 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# roblox name color
 
-## Getting Started
+Type a Roblox username, pick a chat version, and the page shows the color that username gets in Roblox chat as an RGB value.
 
-First, run the development server:
+Live: https://roblox-chat-color.vercel.app
+
+## Why the color follows the name
+
+Roblox does not save a chat color per player. The client hashes the username and uses the hash to index a fixed palette, so the same name gets the same color everywhere. The palette changed across three chat versions, which is why there are v1, v2 and v3 buttons.
+
+## How it works
+
+- `scripts/generator.ts`: `ComputeNameValue` hashes the username, `GetNameColor` picks the palette entry for the chosen version. Each version has 8 colors; four stay the same across versions and four differ.
+- `app/page.tsx`: the page itself. Usernames must be 3 to 20 characters.
+
+## Run it
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Deploy
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Vercel.
