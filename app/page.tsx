@@ -115,7 +115,7 @@ export default function Home() {
             what is this?
           </div>
           <div className={`panel-body ${isPanelOpen ? 'active' : ''}`}>
-            roblox changes your chat color based on your username! insert your username and this site will tell you what color your username will be in roblox chat.
+            roblox changes your chat color based on your username! insert your username and this site will tell you what color your username will be in roblox chat. your username is turned into a number, and that number picks a color from roblox's chat palette for v1, v2 or v3 chat.
           </div>
         </div>
         <div className="mt-10 text-xs text-gray-400 opacity-70 select-none pointer-events-none watermark">
